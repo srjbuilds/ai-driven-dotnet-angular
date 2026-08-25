@@ -1,0 +1,56 @@
+{
+  "_comment": "TEMPLATE — copy the servers you actually need into .mcp.json at your project root (or into your user-level MCP config) and remove this comment key and any servers you don't use. See MCP-SERVERS.md for what each one does and why it's included. Provide real values for every <PLACEHOLDER>. Don't commit real tokens/secrets to source control — use environment variables as shown below and set them outside of git (a local .env, your shell profile, or a secrets manager).",
+
+  "mcpServers": {
+
+    "github": {
+      "_tier": "1 - install first",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+
+    "context7": {
+      "_tier": "1 - install first",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "env": {
+        "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
+      }
+    },
+
+    "playwright": {
+      "_tier": "1 - install first",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+
+    "azure": {
+      "_tier": ".NET / Azure",
+      "_note": "Requires the Azure CLI or a managed identity already authenticated on this machine (uses Azure Identity / DefaultAzureCredential). See https://github.com/microsoft/mcp",
+      "command": "npx",
+      "args": ["-y", "@azure/mcp@latest"]
+    },
+
+    "mssql": {
+      "_tier": ".NET / database",
+      "_note": "Local/LocalDB/dev use. For production or shared databases, prefer Microsoft's SQL MCP Server (see MCP-SERVERS.md) for its RBAC and audit story.",
+      "command": "uvx",
+      "args": ["microsoft_sql_server_mcp"],
+      "env": {
+        "MSSQL_SERVER": "${MSSQL_SERVER}",
+        "MSSQL_DATABASE": "${MSSQL_DATABASE}",
+        "MSSQL_USER": "${MSSQL_USER}",
+        "MSSQL_PASSWORD": "${MSSQL_PASSWORD}"
+      }
+    },
+
+    "nx-mcp": {
+      "_tier": "Angular (only if using an Nx monorepo)",
+      "command": "npx",
+      "args": ["nx-mcp@latest"]
+    }
+  }
+}
