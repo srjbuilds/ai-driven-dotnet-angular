@@ -114,7 +114,7 @@ this to an existing repository.
 ### Option A — Starting a brand-new project
 
 ```bash
-git clone https://github.com/your-org/ai-driven-dotnet-angular.git my-new-project
+git clone https://github.com/your-org/claude-dotnet-toolkit.git my-new-project
 cd my-new-project
 rm -rf .git && git init
 ```
@@ -131,7 +131,7 @@ This is the more common case. From a scratch folder (not inside your real
 project yet):
 
 ```bash
-git clone https://github.com/your-org/ai-driven-dotnet-angular.git /tmp/ai-dev-system
+git clone https://github.com/your-org/claude-dotnet-toolkit.git /tmp/ai-dev-system
 ```
 
 Now, from your **existing project's root**:
